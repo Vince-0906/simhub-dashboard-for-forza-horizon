@@ -1,0 +1,2556 @@
+{
+  "Variables": {
+    "DashboardVariables": []
+  },
+  "DashboardDebugManager": {
+    "WindowPositionSettings": {
+      "IsFullScreen": false,
+      "Position": "80,80,1920,1080",
+      "TopMost": false,
+      "AllowTransparency": false,
+      "CloseOnMonitorLoss": false,
+      "NoWindowActivate": false
+    }
+  },
+  "Version": 2,
+  "Id": "3fbd940e-719a-4343-b3e8-adfcadebc6ec",
+  "BaseHeight": 2160,
+  "BaseWidth": 3840,
+  "BackgroundColor": "#FF0E0E10",
+  "Screens": [
+    {
+      "RenderingSkip": 0,
+      "Name": "Horizon 16x9",
+      "InGameScreen": true,
+      "IdleScreen": true,
+      "PitScreen": false,
+      "ScreenId": "49f95222-c1f7-40b1-9571-a93b6ab37604",
+      "AllowOverlays": true,
+      "IsForegroundLayer": false,
+      "IsOverlayLayer": false,
+      "OverlayTriggerExpression": {
+        "Expression": ""
+      },
+      "ScreenEnabledExpression": {
+        "Expression": ""
+      },
+      "OverlayMaxDuration": 0,
+      "OverlayMinDuration": 0,
+      "IsBackgroundLayer": false,
+      "BackgroundColor": "#FF0E0E10",
+      "Items": [
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_horizon_16x9_bg",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 2160.0,
+          "Left": 0.0,
+          "Top": 0.0,
+          "Visible": true,
+          "Width": 3840.0,
+          "Name": "Reference_Background_16x9",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Microsoft YaHei UI",
+          "FontWeight": "Bold",
+          "FontSize": 276.0,
+          "Text": "N",
+          "TextColor": "#FFFFFFFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 326.0,
+          "Left": 1749.0,
+          "Top": 518.0,
+          "Visible": true,
+          "Width": 338.0,
+          "Name": "Gear",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickStr(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''){return ''+v;}}return null;}\nfunction pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar sim=pickStr('Gear');\nif(sim!==null&&sim!==''){return sim;}\nvar g=pickNum(\"Gear\", \"GameRawData.Telemetry.Gear\", \"GameRawData.Gear\", \"DataCorePlugin.GameRawData.Gear\");\nif(g===null){return 'N';}\ng=Math.round(g);\nif(g===0){return 'R';}\nif(g===1){return 'N';}\nreturn ''+(g-1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 98.0,
+          "Text": "0",
+          "TextColor": "#FFFFFFFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 124.0,
+          "Left": 1735.0,
+          "Top": 1004.0,
+          "Visible": true,
+          "Width": 368.0,
+          "Name": "Speed",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar local=pickNum('SpeedLocal');\nif(local!==null){return local.toFixed(0);}\nvar v=pickNum(\"Speed\", \"GameRawData.Telemetry.Speed\", \"GameRawData.Speed\", \"DataCorePlugin.GameRawData.Speed\");\nif(v===null){return '0';}\nreturn (v*3.6).toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 37.0,
+          "Text": "0",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 59.0,
+          "Left": 1541.0,
+          "Top": 1226.0,
+          "Visible": true,
+          "Width": 202.0,
+          "Name": "RPM",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"CurrentEngineRpm\", \"GameRawData.Telemetry.CurrentEngineRpm\", \"GameRawData.CurrentEngineRpm\", \"DataCorePlugin.GameRawData.CurrentEngineRpm\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 37.0,
+          "Text": "0",
+          "TextColor": "#FFC1C6D7",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 59.0,
+          "Left": 2348.0,
+          "Top": 1226.0,
+          "Visible": true,
+          "Width": 146.0,
+          "Name": "RPM_Limit",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"EngineMaxRpm\", \"GameRawData.Telemetry.EngineMaxRpm\", \"GameRawData.EngineMaxRpm\", \"DataCorePlugin.GameRawData.EngineMaxRpm\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 1139.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 20.0,
+          "Left": 1356.0,
+          "Top": 1297.0,
+          "Visible": true,
+          "Width": 1139.0,
+          "Name": "RPM_Bar",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar rpm=pickNum(\"CurrentEngineRpm\", \"GameRawData.Telemetry.CurrentEngineRpm\", \"GameRawData.CurrentEngineRpm\", \"DataCorePlugin.GameRawData.CurrentEngineRpm\");\nvar max=pickNum(\"EngineMaxRpm\", \"GameRawData.Telemetry.EngineMaxRpm\", \"GameRawData.EngineMaxRpm\", \"DataCorePlugin.GameRawData.EngineMaxRpm\");\nif(rpm===null){return 0;}\nif(max===null||max<=0){max=9000;}\nreturn Math.max(0,Math.min(100,rpm/max*100));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            },
+            "GaugeColor": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar rpm=pickNum(\"CurrentEngineRpm\", \"GameRawData.Telemetry.CurrentEngineRpm\", \"GameRawData.CurrentEngineRpm\", \"DataCorePlugin.GameRawData.CurrentEngineRpm\");\nvar max=pickNum(\"EngineMaxRpm\", \"GameRawData.Telemetry.EngineMaxRpm\", \"GameRawData.EngineMaxRpm\", \"DataCorePlugin.GameRawData.EngineMaxRpm\");\nif(rpm===null){return '#FFADC6FF';}\nif(max===null||max<=0){max=9000;}\nvar p=rpm/max;\nif(p>0.94){return '#FFFFB4AB';}\nif(p>0.84){return '#FFFFB874';}\nreturn '#FFADC6FF';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "GaugeColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 68.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 84.0,
+          "Left": 1356.0,
+          "Top": 1432.0,
+          "Visible": true,
+          "Width": 225.0,
+          "Name": "Power",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Power\", \"GameRawData.Telemetry.Power\", \"GameRawData.Power\", \"DataCorePlugin.GameRawData.Power\");\nif(v===null){return '-';}\nif(Math.abs(v)>10000){v=v/1000;}\nreturn v.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 68.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 84.0,
+          "Left": 1786.0,
+          "Top": 1432.0,
+          "Visible": true,
+          "Width": 225.0,
+          "Name": "Torque",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Torque\", \"GameRawData.Telemetry.Torque\", \"GameRawData.Torque\", \"DataCorePlugin.GameRawData.Torque\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 68.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 84.0,
+          "Left": 2216.0,
+          "Top": 1432.0,
+          "Visible": true,
+          "Width": 214.0,
+          "Name": "Boost",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Boost\", \"GameRawData.Telemetry.Boost\", \"GameRawData.Boost\", \"DataCorePlugin.GameRawData.Boost\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 25.0,
+          "Text": "0.00",
+          "TextColor": "#FF53E16F",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 42.0,
+          "Left": 1541.0,
+          "Top": 1676.0,
+          "Visible": true,
+          "Width": 135.0,
+          "Name": "GForce",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar x=pickNum(\"AccelerationX\", \"GameRawData.Telemetry.AccelerationX\", \"GameRawData.AccelerationX\", \"DataCorePlugin.GameRawData.AccelerationX\");\nvar z=pickNum(\"AccelerationZ\", \"GameRawData.Telemetry.AccelerationZ\", \"GameRawData.AccelerationZ\", \"DataCorePlugin.GameRawData.AccelerationZ\");\nif(x===null&&z===null){return '-';}\nx=(x===null?0:x)/9.80665;\nz=(z===null?0:z)/9.80665;\nreturn Math.sqrt(x*x+z*z).toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 62.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 84.0,
+          "Left": 2104.0,
+          "Top": 1524.0,
+          "Visible": true,
+          "Width": 219.0,
+          "Name": "BoostSmall",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Boost\", \"GameRawData.Telemetry.Boost\", \"GameRawData.Boost\", \"DataCorePlugin.GameRawData.Boost\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFFFB874",
+          "AlternateGaugeColor": "#FFFFB874",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 433.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 14.0,
+          "Left": 2002.0,
+          "Top": 1617.0,
+          "Visible": true,
+          "Width": 433.0,
+          "Name": "Boost_Bar",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Boost\", \"GameRawData.Telemetry.Boost\", \"GameRawData.Boost\", \"DataCorePlugin.GameRawData.Boost\");\nif(v===null){return 0;}\nv=v*3.3333333333333335;\nreturn Math.max(0,Math.min(100,v));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_g_force_dot",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 1572.0,
+          "Top": 1620.0,
+          "Visible": true,
+          "Width": 28.0,
+          "Name": "GForce_Dot",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"AccelerationX\", \"GameRawData.Telemetry.AccelerationX\", \"GameRawData.AccelerationX\", \"DataCorePlugin.GameRawData.AccelerationX\");\nif(v===null){v=0;}\nv=v/9.80665;\nv=Math.max(-2.0,Math.min(2.0,v));\nreturn 1586-14.000000-v/2.0*68;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Top": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"AccelerationZ\", \"GameRawData.Telemetry.AccelerationZ\", \"GameRawData.AccelerationZ\", \"DataCorePlugin.GameRawData.AccelerationZ\");\nif(v===null){v=0;}\nv=v/9.80665;\nv=Math.max(-2.0,Math.min(2.0,v));\nreturn 1634-14.000000+v/2.0*68;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Top"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FF53E16F",
+          "AlternateGaugeColor": "#FF53E16F",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 169.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 14.0,
+          "Left": 1344.0,
+          "Top": 1834.0,
+          "Visible": true,
+          "Width": 169.0,
+          "Name": "Input_Accel",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Accel\", \"GameRawData.Telemetry.Accel\", \"GameRawData.Accel\", \"DataCorePlugin.GameRawData.Accel\");\nif(v===null){return 0;}\nif(v<=1.5){v=v*100;} else if(v>100){v=v*100/255;}\nreturn Math.max(0,Math.min(100,v));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFFFB4AB",
+          "AlternateGaugeColor": "#FFFFB4AB",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 169.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 14.0,
+          "Left": 1676.0,
+          "Top": 1834.0,
+          "Visible": true,
+          "Width": 169.0,
+          "Name": "Input_Brake",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Brake\", \"GameRawData.Telemetry.Brake\", \"GameRawData.Brake\", \"DataCorePlugin.GameRawData.Brake\");\nif(v===null){return 0;}\nif(v<=1.5){v=v*100;} else if(v>100){v=v*100/255;}\nreturn Math.max(0,Math.min(100,v));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 169.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 14.0,
+          "Left": 2008.0,
+          "Top": 1834.0,
+          "Visible": true,
+          "Width": 169.0,
+          "Name": "Input_Clutch",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Clutch\", \"GameRawData.Telemetry.Clutch\", \"GameRawData.Clutch\", \"DataCorePlugin.GameRawData.Clutch\");\nif(v===null){return 0;}\nif(v<=1.5){v=v*100;} else if(v>100){v=v*100/255;}\nreturn Math.max(0,Math.min(100,v));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFFFB874",
+          "AlternateGaugeColor": "#FFFFB874",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 169.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 14.0,
+          "Left": 2340.0,
+          "Top": 1834.0,
+          "Visible": true,
+          "Width": 169.0,
+          "Name": "Input_HandBrake",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"HandBrake\", \"GameRawData.Telemetry.HandBrake\", \"GameRawData.HandBrake\", \"DataCorePlugin.GameRawData.HandBrake\");\nif(v===null){return 0;}\nif(v<=1.5){v=v*100;} else if(v>100){v=v*100/255;}\nreturn Math.max(0,Math.min(100,v));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_cold",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 290.0,
+          "Top": 526.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_FL_Cold",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontLeft\", \"GameRawData.Telemetry.TireTempFrontLeft\", \"GameRawData.TireTempFrontLeft\", \"DataCorePlugin.GameRawData.TireTempFrontLeft\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c<60;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_work",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 290.0,
+          "Top": 526.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_FL_Work",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontLeft\", \"GameRawData.Telemetry.TireTempFrontLeft\", \"GameRawData.TireTempFrontLeft\", \"DataCorePlugin.GameRawData.TireTempFrontLeft\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>=60&&c<=100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_hot",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 290.0,
+          "Top": 526.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_FL_Hot",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontLeft\", \"GameRawData.Telemetry.TireTempFrontLeft\", \"GameRawData.TireTempFrontLeft\", \"DataCorePlugin.GameRawData.TireTempFrontLeft\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 39.0,
+          "Text": "0.0",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 62.0,
+          "Left": 405.0,
+          "Top": 585.0,
+          "Visible": true,
+          "Width": 146.0,
+          "Name": "Tire_FL_Temp",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontLeft\", \"GameRawData.Telemetry.TireTempFrontLeft\", \"GameRawData.TireTempFrontLeft\", \"DataCorePlugin.GameRawData.TireTempFrontLeft\");\nif(v===null){return '-';}\nvar c=(v-32)*5/9;\nreturn c.toFixed(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontLeft\", \"GameRawData.Telemetry.TireTempFrontLeft\", \"GameRawData.TireTempFrontLeft\", \"DataCorePlugin.GameRawData.TireTempFrontLeft\");\nif(v===null){return '#FFC1C6D7';}\nvar c=(v-32)*5/9;\nif(c<60){return '#FF4B8EFF';}\nif(c>100){return '#FFFFB4AB';}\nreturn '#FF53E16F';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 34.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 48.0,
+          "Left": 405.0,
+          "Top": 700.0,
+          "Visible": true,
+          "Width": 135.0,
+          "Name": "Tire_FL_Wheel",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar w=pickNum(\"WheelRotationSpeedFrontLeft\", \"GameRawData.Telemetry.WheelRotationSpeedFrontLeft\", \"GameRawData.WheelRotationSpeedFrontLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontLeft\");\nif(w===null){return '-';}\nw=Math.abs(w);\nvar speed=pickNum(\"Speed\", \"GameRawData.Telemetry.Speed\", \"GameRawData.Speed\", \"DataCorePlugin.GameRawData.Speed\");\nvar r0=pickNum(\"WheelRotationSpeedFrontLeft\", \"GameRawData.Telemetry.WheelRotationSpeedFrontLeft\", \"GameRawData.WheelRotationSpeedFrontLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontLeft\");\nvar r1=pickNum(\"WheelRotationSpeedFrontRight\", \"GameRawData.Telemetry.WheelRotationSpeedFrontRight\", \"GameRawData.WheelRotationSpeedFrontRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontRight\");\nvar r2=pickNum(\"WheelRotationSpeedRearLeft\", \"GameRawData.Telemetry.WheelRotationSpeedRearLeft\", \"GameRawData.WheelRotationSpeedRearLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearLeft\");\nvar r3=pickNum(\"WheelRotationSpeedRearRight\", \"GameRawData.Telemetry.WheelRotationSpeedRearRight\", \"GameRawData.WheelRotationSpeedRearRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearRight\");\nvar kmh=null;\nif(speed!==null&&Math.abs(speed)>0.5){\nvar vals=[];\nvar raw=[r0,r1,r2,r3];\nfor(var i=0;i<raw.length;i++){var r=raw[i];if(r!==null&&Math.abs(r)>0.5){vals.push(Math.abs(r));}}\nvals.sort(function(a,b){return a-b;});\nif(vals.length>0){var mid=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;if(mid>0.5){kmh=w/mid*Math.abs(speed)*3.6;}}\n}\nif(kmh===null){kmh=w*1.728;}\nif(!isFinite(kmh)){return '-';}\nreturn kmh.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 487.0,
+          "Top": 765.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_FL_AngleValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleFrontLeft\", \"GameRawData.Telemetry.TireSlipAngleFrontLeft\", \"GameRawData.TireSlipAngleFrontLeft\", \"DataCorePlugin.GameRawData.TireSlipAngleFrontLeft\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 487.0,
+          "Top": 807.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_FL_CombinedValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipFrontLeft\", \"GameRawData.Telemetry.TireCombinedSlipFrontLeft\", \"GameRawData.TireCombinedSlipFrontLeft\", \"DataCorePlugin.GameRawData.TireCombinedSlipFrontLeft\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 487.0,
+          "Top": 849.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_FL_RatioValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioFrontLeft\", \"GameRawData.Telemetry.TireSlipRatioFrontLeft\", \"GameRawData.TireSlipRatioFrontLeft\", \"DataCorePlugin.GameRawData.TireSlipRatioFrontLeft\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 399.0,
+          "Top": 782.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_FL_Angle",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleFrontLeft\", \"GameRawData.Telemetry.TireSlipAngleFrontLeft\", \"GameRawData.TireSlipAngleFrontLeft\", \"DataCorePlugin.GameRawData.TireSlipAngleFrontLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 399.0,
+          "Top": 824.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_FL_Combined",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipFrontLeft\", \"GameRawData.Telemetry.TireCombinedSlipFrontLeft\", \"GameRawData.TireCombinedSlipFrontLeft\", \"DataCorePlugin.GameRawData.TireCombinedSlipFrontLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 399.0,
+          "Top": 866.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_FL_Ratio",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioFrontLeft\", \"GameRawData.Telemetry.TireSlipRatioFrontLeft\", \"GameRawData.TireSlipRatioFrontLeft\", \"DataCorePlugin.GameRawData.TireSlipRatioFrontLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_cold",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 636.0,
+          "Top": 526.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_FR_Cold",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontRight\", \"GameRawData.Telemetry.TireTempFrontRight\", \"GameRawData.TireTempFrontRight\", \"DataCorePlugin.GameRawData.TireTempFrontRight\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c<60;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_work",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 636.0,
+          "Top": 526.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_FR_Work",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontRight\", \"GameRawData.Telemetry.TireTempFrontRight\", \"GameRawData.TireTempFrontRight\", \"DataCorePlugin.GameRawData.TireTempFrontRight\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>=60&&c<=100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_hot",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 636.0,
+          "Top": 526.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_FR_Hot",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontRight\", \"GameRawData.Telemetry.TireTempFrontRight\", \"GameRawData.TireTempFrontRight\", \"DataCorePlugin.GameRawData.TireTempFrontRight\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 39.0,
+          "Text": "0.0",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 62.0,
+          "Left": 751.0,
+          "Top": 585.0,
+          "Visible": true,
+          "Width": 146.0,
+          "Name": "Tire_FR_Temp",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontRight\", \"GameRawData.Telemetry.TireTempFrontRight\", \"GameRawData.TireTempFrontRight\", \"DataCorePlugin.GameRawData.TireTempFrontRight\");\nif(v===null){return '-';}\nvar c=(v-32)*5/9;\nreturn c.toFixed(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempFrontRight\", \"GameRawData.Telemetry.TireTempFrontRight\", \"GameRawData.TireTempFrontRight\", \"DataCorePlugin.GameRawData.TireTempFrontRight\");\nif(v===null){return '#FFC1C6D7';}\nvar c=(v-32)*5/9;\nif(c<60){return '#FF4B8EFF';}\nif(c>100){return '#FFFFB4AB';}\nreturn '#FF53E16F';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 34.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 48.0,
+          "Left": 751.0,
+          "Top": 700.0,
+          "Visible": true,
+          "Width": 135.0,
+          "Name": "Tire_FR_Wheel",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar w=pickNum(\"WheelRotationSpeedFrontRight\", \"GameRawData.Telemetry.WheelRotationSpeedFrontRight\", \"GameRawData.WheelRotationSpeedFrontRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontRight\");\nif(w===null){return '-';}\nw=Math.abs(w);\nvar speed=pickNum(\"Speed\", \"GameRawData.Telemetry.Speed\", \"GameRawData.Speed\", \"DataCorePlugin.GameRawData.Speed\");\nvar r0=pickNum(\"WheelRotationSpeedFrontLeft\", \"GameRawData.Telemetry.WheelRotationSpeedFrontLeft\", \"GameRawData.WheelRotationSpeedFrontLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontLeft\");\nvar r1=pickNum(\"WheelRotationSpeedFrontRight\", \"GameRawData.Telemetry.WheelRotationSpeedFrontRight\", \"GameRawData.WheelRotationSpeedFrontRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontRight\");\nvar r2=pickNum(\"WheelRotationSpeedRearLeft\", \"GameRawData.Telemetry.WheelRotationSpeedRearLeft\", \"GameRawData.WheelRotationSpeedRearLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearLeft\");\nvar r3=pickNum(\"WheelRotationSpeedRearRight\", \"GameRawData.Telemetry.WheelRotationSpeedRearRight\", \"GameRawData.WheelRotationSpeedRearRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearRight\");\nvar kmh=null;\nif(speed!==null&&Math.abs(speed)>0.5){\nvar vals=[];\nvar raw=[r0,r1,r2,r3];\nfor(var i=0;i<raw.length;i++){var r=raw[i];if(r!==null&&Math.abs(r)>0.5){vals.push(Math.abs(r));}}\nvals.sort(function(a,b){return a-b;});\nif(vals.length>0){var mid=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;if(mid>0.5){kmh=w/mid*Math.abs(speed)*3.6;}}\n}\nif(kmh===null){kmh=w*1.728;}\nif(!isFinite(kmh)){return '-';}\nreturn kmh.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 832.0,
+          "Top": 765.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_FR_AngleValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleFrontRight\", \"GameRawData.Telemetry.TireSlipAngleFrontRight\", \"GameRawData.TireSlipAngleFrontRight\", \"DataCorePlugin.GameRawData.TireSlipAngleFrontRight\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 832.0,
+          "Top": 807.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_FR_CombinedValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipFrontRight\", \"GameRawData.Telemetry.TireCombinedSlipFrontRight\", \"GameRawData.TireCombinedSlipFrontRight\", \"DataCorePlugin.GameRawData.TireCombinedSlipFrontRight\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 832.0,
+          "Top": 849.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_FR_RatioValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioFrontRight\", \"GameRawData.Telemetry.TireSlipRatioFrontRight\", \"GameRawData.TireSlipRatioFrontRight\", \"DataCorePlugin.GameRawData.TireSlipRatioFrontRight\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 745.0,
+          "Top": 782.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_FR_Angle",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleFrontRight\", \"GameRawData.Telemetry.TireSlipAngleFrontRight\", \"GameRawData.TireSlipAngleFrontRight\", \"DataCorePlugin.GameRawData.TireSlipAngleFrontRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 745.0,
+          "Top": 824.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_FR_Combined",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipFrontRight\", \"GameRawData.Telemetry.TireCombinedSlipFrontRight\", \"GameRawData.TireCombinedSlipFrontRight\", \"DataCorePlugin.GameRawData.TireCombinedSlipFrontRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 745.0,
+          "Top": 866.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_FR_Ratio",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioFrontRight\", \"GameRawData.Telemetry.TireSlipRatioFrontRight\", \"GameRawData.TireSlipRatioFrontRight\", \"DataCorePlugin.GameRawData.TireSlipRatioFrontRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_cold",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 290.0,
+          "Top": 1128.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_RL_Cold",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearLeft\", \"GameRawData.Telemetry.TireTempRearLeft\", \"GameRawData.TireTempRearLeft\", \"DataCorePlugin.GameRawData.TireTempRearLeft\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c<60;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_work",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 290.0,
+          "Top": 1128.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_RL_Work",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearLeft\", \"GameRawData.Telemetry.TireTempRearLeft\", \"GameRawData.TireTempRearLeft\", \"DataCorePlugin.GameRawData.TireTempRearLeft\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>=60&&c<=100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_hot",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 290.0,
+          "Top": 1128.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_RL_Hot",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearLeft\", \"GameRawData.Telemetry.TireTempRearLeft\", \"GameRawData.TireTempRearLeft\", \"DataCorePlugin.GameRawData.TireTempRearLeft\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 39.0,
+          "Text": "0.0",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 62.0,
+          "Left": 405.0,
+          "Top": 1187.0,
+          "Visible": true,
+          "Width": 146.0,
+          "Name": "Tire_RL_Temp",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearLeft\", \"GameRawData.Telemetry.TireTempRearLeft\", \"GameRawData.TireTempRearLeft\", \"DataCorePlugin.GameRawData.TireTempRearLeft\");\nif(v===null){return '-';}\nvar c=(v-32)*5/9;\nreturn c.toFixed(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearLeft\", \"GameRawData.Telemetry.TireTempRearLeft\", \"GameRawData.TireTempRearLeft\", \"DataCorePlugin.GameRawData.TireTempRearLeft\");\nif(v===null){return '#FFC1C6D7';}\nvar c=(v-32)*5/9;\nif(c<60){return '#FF4B8EFF';}\nif(c>100){return '#FFFFB4AB';}\nreturn '#FF53E16F';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 34.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 48.0,
+          "Left": 405.0,
+          "Top": 1302.0,
+          "Visible": true,
+          "Width": 135.0,
+          "Name": "Tire_RL_Wheel",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar w=pickNum(\"WheelRotationSpeedRearLeft\", \"GameRawData.Telemetry.WheelRotationSpeedRearLeft\", \"GameRawData.WheelRotationSpeedRearLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearLeft\");\nif(w===null){return '-';}\nw=Math.abs(w);\nvar speed=pickNum(\"Speed\", \"GameRawData.Telemetry.Speed\", \"GameRawData.Speed\", \"DataCorePlugin.GameRawData.Speed\");\nvar r0=pickNum(\"WheelRotationSpeedFrontLeft\", \"GameRawData.Telemetry.WheelRotationSpeedFrontLeft\", \"GameRawData.WheelRotationSpeedFrontLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontLeft\");\nvar r1=pickNum(\"WheelRotationSpeedFrontRight\", \"GameRawData.Telemetry.WheelRotationSpeedFrontRight\", \"GameRawData.WheelRotationSpeedFrontRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontRight\");\nvar r2=pickNum(\"WheelRotationSpeedRearLeft\", \"GameRawData.Telemetry.WheelRotationSpeedRearLeft\", \"GameRawData.WheelRotationSpeedRearLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearLeft\");\nvar r3=pickNum(\"WheelRotationSpeedRearRight\", \"GameRawData.Telemetry.WheelRotationSpeedRearRight\", \"GameRawData.WheelRotationSpeedRearRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearRight\");\nvar kmh=null;\nif(speed!==null&&Math.abs(speed)>0.5){\nvar vals=[];\nvar raw=[r0,r1,r2,r3];\nfor(var i=0;i<raw.length;i++){var r=raw[i];if(r!==null&&Math.abs(r)>0.5){vals.push(Math.abs(r));}}\nvals.sort(function(a,b){return a-b;});\nif(vals.length>0){var mid=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;if(mid>0.5){kmh=w/mid*Math.abs(speed)*3.6;}}\n}\nif(kmh===null){kmh=w*1.728;}\nif(!isFinite(kmh)){return '-';}\nreturn kmh.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 487.0,
+          "Top": 1367.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_RL_AngleValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleRearLeft\", \"GameRawData.Telemetry.TireSlipAngleRearLeft\", \"GameRawData.TireSlipAngleRearLeft\", \"DataCorePlugin.GameRawData.TireSlipAngleRearLeft\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 487.0,
+          "Top": 1409.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_RL_CombinedValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipRearLeft\", \"GameRawData.Telemetry.TireCombinedSlipRearLeft\", \"GameRawData.TireCombinedSlipRearLeft\", \"DataCorePlugin.GameRawData.TireCombinedSlipRearLeft\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 487.0,
+          "Top": 1451.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_RL_RatioValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioRearLeft\", \"GameRawData.Telemetry.TireSlipRatioRearLeft\", \"GameRawData.TireSlipRatioRearLeft\", \"DataCorePlugin.GameRawData.TireSlipRatioRearLeft\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 399.0,
+          "Top": 1384.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_RL_Angle",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleRearLeft\", \"GameRawData.Telemetry.TireSlipAngleRearLeft\", \"GameRawData.TireSlipAngleRearLeft\", \"DataCorePlugin.GameRawData.TireSlipAngleRearLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 399.0,
+          "Top": 1426.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_RL_Combined",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipRearLeft\", \"GameRawData.Telemetry.TireCombinedSlipRearLeft\", \"GameRawData.TireCombinedSlipRearLeft\", \"DataCorePlugin.GameRawData.TireCombinedSlipRearLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 399.0,
+          "Top": 1468.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_RL_Ratio",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioRearLeft\", \"GameRawData.Telemetry.TireSlipRatioRearLeft\", \"GameRawData.TireSlipRatioRearLeft\", \"DataCorePlugin.GameRawData.TireSlipRatioRearLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_cold",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 636.0,
+          "Top": 1128.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_RR_Cold",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearRight\", \"GameRawData.Telemetry.TireTempRearRight\", \"GameRawData.TireTempRearRight\", \"DataCorePlugin.GameRawData.TireTempRearRight\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c<60;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_work",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 636.0,
+          "Top": 1128.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_RR_Work",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearRight\", \"GameRawData.Telemetry.TireTempRearRight\", \"GameRawData.TireTempRearRight\", \"DataCorePlugin.GameRawData.TireTempRearRight\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>=60&&c<=100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "fh6_tire_hot",
+          "AutoSize": false,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 202.0,
+          "Left": 636.0,
+          "Top": 1128.0,
+          "Visible": false,
+          "Width": 96.0,
+          "Name": "Tire_RR_Hot",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearRight\", \"GameRawData.Telemetry.TireTempRearRight\", \"GameRawData.TireTempRearRight\", \"DataCorePlugin.GameRawData.TireTempRearRight\");\nif(v===null){return false;}\nvar c=(v-32)*5/9;\nreturn c>100;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 39.0,
+          "Text": "0.0",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 62.0,
+          "Left": 751.0,
+          "Top": 1187.0,
+          "Visible": true,
+          "Width": 146.0,
+          "Name": "Tire_RR_Temp",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearRight\", \"GameRawData.Telemetry.TireTempRearRight\", \"GameRawData.TireTempRearRight\", \"DataCorePlugin.GameRawData.TireTempRearRight\");\nif(v===null){return '-';}\nvar c=(v-32)*5/9;\nreturn c.toFixed(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireTempRearRight\", \"GameRawData.Telemetry.TireTempRearRight\", \"GameRawData.TireTempRearRight\", \"DataCorePlugin.GameRawData.TireTempRearRight\");\nif(v===null){return '#FFC1C6D7';}\nvar c=(v-32)*5/9;\nif(c<60){return '#FF4B8EFF';}\nif(c>100){return '#FFFFB4AB';}\nreturn '#FF53E16F';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 34.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 48.0,
+          "Left": 751.0,
+          "Top": 1302.0,
+          "Visible": true,
+          "Width": 135.0,
+          "Name": "Tire_RR_Wheel",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar w=pickNum(\"WheelRotationSpeedRearRight\", \"GameRawData.Telemetry.WheelRotationSpeedRearRight\", \"GameRawData.WheelRotationSpeedRearRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearRight\");\nif(w===null){return '-';}\nw=Math.abs(w);\nvar speed=pickNum(\"Speed\", \"GameRawData.Telemetry.Speed\", \"GameRawData.Speed\", \"DataCorePlugin.GameRawData.Speed\");\nvar r0=pickNum(\"WheelRotationSpeedFrontLeft\", \"GameRawData.Telemetry.WheelRotationSpeedFrontLeft\", \"GameRawData.WheelRotationSpeedFrontLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontLeft\");\nvar r1=pickNum(\"WheelRotationSpeedFrontRight\", \"GameRawData.Telemetry.WheelRotationSpeedFrontRight\", \"GameRawData.WheelRotationSpeedFrontRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedFrontRight\");\nvar r2=pickNum(\"WheelRotationSpeedRearLeft\", \"GameRawData.Telemetry.WheelRotationSpeedRearLeft\", \"GameRawData.WheelRotationSpeedRearLeft\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearLeft\");\nvar r3=pickNum(\"WheelRotationSpeedRearRight\", \"GameRawData.Telemetry.WheelRotationSpeedRearRight\", \"GameRawData.WheelRotationSpeedRearRight\", \"DataCorePlugin.GameRawData.WheelRotationSpeedRearRight\");\nvar kmh=null;\nif(speed!==null&&Math.abs(speed)>0.5){\nvar vals=[];\nvar raw=[r0,r1,r2,r3];\nfor(var i=0;i<raw.length;i++){var r=raw[i];if(r!==null&&Math.abs(r)>0.5){vals.push(Math.abs(r));}}\nvals.sort(function(a,b){return a-b;});\nif(vals.length>0){var mid=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;if(mid>0.5){kmh=w/mid*Math.abs(speed)*3.6;}}\n}\nif(kmh===null){kmh=w*1.728;}\nif(!isFinite(kmh)){return '-';}\nreturn kmh.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 832.0,
+          "Top": 1367.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_RR_AngleValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleRearRight\", \"GameRawData.Telemetry.TireSlipAngleRearRight\", \"GameRawData.TireSlipAngleRearRight\", \"DataCorePlugin.GameRawData.TireSlipAngleRearRight\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 832.0,
+          "Top": 1409.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_RR_CombinedValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipRearRight\", \"GameRawData.Telemetry.TireCombinedSlipRearRight\", \"GameRawData.TireCombinedSlipRearRight\", \"DataCorePlugin.GameRawData.TireCombinedSlipRearRight\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Regular",
+          "FontSize": 20.0,
+          "Text": "0",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 28.0,
+          "Left": 832.0,
+          "Top": 1451.0,
+          "Visible": true,
+          "Width": 84.0,
+          "Name": "Tire_RR_RatioValue",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioRearRight\", \"GameRawData.Telemetry.TireSlipRatioRearRight\", \"GameRawData.TireSlipRatioRearRight\", \"DataCorePlugin.GameRawData.TireSlipRatioRearRight\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 745.0,
+          "Top": 1384.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_RR_Angle",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipAngleRearRight\", \"GameRawData.Telemetry.TireSlipAngleRearRight\", \"GameRawData.TireSlipAngleRearRight\", \"DataCorePlugin.GameRawData.TireSlipAngleRearRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 745.0,
+          "Top": 1426.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_RR_Combined",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireCombinedSlipRearRight\", \"GameRawData.Telemetry.TireCombinedSlipRearRight\", \"GameRawData.TireCombinedSlipRearRight\", \"DataCorePlugin.GameRawData.TireCombinedSlipRearRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 79.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 11.0,
+          "Left": 745.0,
+          "Top": 1468.0,
+          "Visible": true,
+          "Width": 79.0,
+          "Name": "Tire_RR_Ratio",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"TireSlipRatioRearRight\", \"GameRawData.Telemetry.TireSlipRatioRearRight\", \"GameRawData.TireSlipRatioRearRight\", \"DataCorePlugin.GameRawData.TireSlipRatioRearRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 76.0,
+          "Text": "--:--",
+          "TextColor": "#FF53E16F",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 96.0,
+          "Left": 2914.0,
+          "Top": 444.0,
+          "Visible": true,
+          "Width": 484.0,
+          "Name": "CurrentLap",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickStr(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''){return ''+v;}}return null;}\nfunction pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar s=pickStr(\"CurrentLapTime\");\nif(s!==null&&s!==''&&s.indexOf(':')>=0){return s;}\nvar v=pickNum(\"GameRawData.Telemetry.CurrentLap\", \"GameRawData.CurrentLap\", \"DataCorePlugin.GameRawData.CurrentLap\");\nif(v===null||v<=0){return '--:--.---';}\nif(v>10000){v=v/1000;}\nvar m=Math.floor(v/60);var sec=v-m*60;var ss=sec.toFixed(3);if(sec<10){ss='0'+ss;}return m+':'+ss;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "--",
+          "TextColor": "#FF53E16F",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 39.0,
+          "Left": 3049.0,
+          "Top": 543.0,
+          "Visible": true,
+          "Width": 197.0,
+          "Name": "LapDelta",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar c=pickNum(\"GameRawData.Telemetry.CurrentLap\", \"GameRawData.CurrentLap\", \"DataCorePlugin.GameRawData.CurrentLap\");\nvar b=pickNum(\"GameRawData.Telemetry.BestLap\", \"GameRawData.BestLap\", \"DataCorePlugin.GameRawData.BestLap\");\nif(c===null||b===null||c<=0||b<=0){return '--';}\nvar d=c-b;return (d>=0?'+':'')+d.toFixed(3);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar c=pickNum(\"GameRawData.Telemetry.CurrentLap\", \"GameRawData.CurrentLap\", \"DataCorePlugin.GameRawData.CurrentLap\");\nvar b=pickNum(\"GameRawData.Telemetry.BestLap\", \"GameRawData.BestLap\", \"DataCorePlugin.GameRawData.BestLap\");\nif(c===null||b===null||c<=0||b<=0){return '#FFC1C6D7';}\nreturn c<=b ? '#FF53E16F' : '#FFFFB874';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 48.0,
+          "Text": "--:--",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 68.0,
+          "Left": 2914.0,
+          "Top": 709.0,
+          "Visible": true,
+          "Width": 450.0,
+          "Name": "LastLap",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickStr(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''){return ''+v;}}return null;}\nfunction pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar s=pickStr(\"LastLapTime\");\nif(s!==null&&s!==''&&s.indexOf(':')>=0){return s;}\nvar v=pickNum(\"GameRawData.Telemetry.LastLap\", \"GameRawData.LastLap\", \"DataCorePlugin.GameRawData.LastLap\");\nif(v===null||v<=0){return '--:--.---';}\nif(v>10000){v=v/1000;}\nvar m=Math.floor(v/60);var sec=v-m*60;var ss=sec.toFixed(3);if(sec<10){ss='0'+ss;}return m+':'+ss;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 48.0,
+          "Text": "--:--",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 68.0,
+          "Left": 2914.0,
+          "Top": 906.0,
+          "Visible": true,
+          "Width": 450.0,
+          "Name": "BestLap",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickStr(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''){return ''+v;}}return null;}\nfunction pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar s=pickStr(\"BestLapTime\");\nif(s!==null&&s!==''&&s.indexOf(':')>=0){return s;}\nvar v=pickNum(\"GameRawData.Telemetry.BestLap\", \"GameRawData.BestLap\", \"DataCorePlugin.GameRawData.BestLap\");\nif(v===null||v<=0){return '--:--.---';}\nif(v>10000){v=v/1000;}\nvar m=Math.floor(v/60);var sec=v-m*60;var ss=sec.toFixed(3);if(sec<10){ss='0'+ss;}return m+':'+ss;"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 1,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FF53E16F",
+          "AlternateGaugeColor": "#FF53E16F",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 37.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 231.0,
+          "Left": 2959.0,
+          "Top": 1519.0,
+          "Visible": true,
+          "Width": 37.0,
+          "Name": "Susp_FL_Norm",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"NormalizedSuspensionTravelFrontLeft\", \"GameRawData.Telemetry.NormalizedSuspensionTravelFrontLeft\", \"GameRawData.NormalizedSuspensionTravelFrontLeft\", \"DataCorePlugin.GameRawData.NormalizedSuspensionTravelFrontLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "0.00m",
+          "TextColor": "#FF53E16F",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 39.0,
+          "Left": 2902.0,
+          "Top": 1755.0,
+          "Visible": true,
+          "Width": 152.0,
+          "Name": "Susp_FL_Meters",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"SuspensionTravelMetersFrontLeft\", \"GameRawData.Telemetry.SuspensionTravelMetersFrontLeft\", \"GameRawData.SuspensionTravelMetersFrontLeft\", \"DataCorePlugin.GameRawData.SuspensionTravelMetersFrontLeft\");\nif(v===null){return '-';}\nv=v*1;\nreturn v.toFixed(2)+\"m\";"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 1,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFADC6FF",
+          "AlternateGaugeColor": "#FFADC6FF",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 37.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 231.0,
+          "Left": 3139.0,
+          "Top": 1519.0,
+          "Visible": true,
+          "Width": 37.0,
+          "Name": "Susp_FR_Norm",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"NormalizedSuspensionTravelFrontRight\", \"GameRawData.Telemetry.NormalizedSuspensionTravelFrontRight\", \"GameRawData.NormalizedSuspensionTravelFrontRight\", \"DataCorePlugin.GameRawData.NormalizedSuspensionTravelFrontRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "0.00m",
+          "TextColor": "#FFADC6FF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 39.0,
+          "Left": 3082.0,
+          "Top": 1755.0,
+          "Visible": true,
+          "Width": 152.0,
+          "Name": "Susp_FR_Meters",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"SuspensionTravelMetersFrontRight\", \"GameRawData.Telemetry.SuspensionTravelMetersFrontRight\", \"GameRawData.SuspensionTravelMetersFrontRight\", \"DataCorePlugin.GameRawData.SuspensionTravelMetersFrontRight\");\nif(v===null){return '-';}\nv=v*1;\nreturn v.toFixed(2)+\"m\";"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 1,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FF53E16F",
+          "AlternateGaugeColor": "#FF53E16F",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 37.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 231.0,
+          "Left": 3319.0,
+          "Top": 1519.0,
+          "Visible": true,
+          "Width": 37.0,
+          "Name": "Susp_RL_Norm",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"NormalizedSuspensionTravelRearLeft\", \"GameRawData.Telemetry.NormalizedSuspensionTravelRearLeft\", \"GameRawData.NormalizedSuspensionTravelRearLeft\", \"DataCorePlugin.GameRawData.NormalizedSuspensionTravelRearLeft\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "0.00m",
+          "TextColor": "#FF53E16F",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 39.0,
+          "Left": 3262.0,
+          "Top": 1755.0,
+          "Visible": true,
+          "Width": 152.0,
+          "Name": "Susp_RL_Meters",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"SuspensionTravelMetersRearLeft\", \"GameRawData.Telemetry.SuspensionTravelMetersRearLeft\", \"GameRawData.SuspensionTravelMetersRearLeft\", \"DataCorePlugin.GameRawData.SuspensionTravelMetersRearLeft\");\nif(v===null){return '-';}\nv=v*1;\nreturn v.toFixed(2)+\"m\";"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 1,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFFFB4AB",
+          "AlternateGaugeColor": "#FFFFB4AB",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 37.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 231.0,
+          "Left": 3499.0,
+          "Top": 1519.0,
+          "Visible": true,
+          "Width": 37.0,
+          "Name": "Susp_RR_Norm",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"NormalizedSuspensionTravelRearRight\", \"GameRawData.Telemetry.NormalizedSuspensionTravelRearRight\", \"GameRawData.NormalizedSuspensionTravelRearRight\", \"DataCorePlugin.GameRawData.NormalizedSuspensionTravelRearRight\");\nif(v===null){return 0;}\nif(Math.abs(v)<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,Math.abs(v)));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "0.00m",
+          "TextColor": "#FFFFB4AB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 39.0,
+          "Left": 3442.0,
+          "Top": 1755.0,
+          "Visible": true,
+          "Width": 152.0,
+          "Name": "Susp_RR_Meters",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"SuspensionTravelMetersRearRight\", \"GameRawData.Telemetry.SuspensionTravelMetersRearRight\", \"GameRawData.SuspensionTravelMetersRearRight\", \"DataCorePlugin.GameRawData.SuspensionTravelMetersRearRight\");\nif(v===null){return '-';}\nv=v*1;\nreturn v.toFixed(2)+\"m\";"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.LinearGaugeItem, SimHub.Plugins",
+          "IsLinearGauge": true,
+          "GaugeOrientation": 0,
+          "GaugeAlignment": 0,
+          "AutoSize": false,
+          "GaugeColor": "#FFFFB874",
+          "AlternateGaugeColor": "#FFFFB874",
+          "UseAlternateStyle": false,
+          "Minimum": 0.0,
+          "Maximum": 100.0,
+          "Value": 0.0,
+          "Steps": 0.0,
+          "PAW": 886.0,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 14.0,
+          "Left": 523.0,
+          "Top": 2048.0,
+          "Visible": true,
+          "Width": 886.0,
+          "Name": "FuelBar",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Value": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Fuel\", \"GameRawData.Telemetry.Fuel\", \"GameRawData.Fuel\", \"DataCorePlugin.GameRawData.Fuel\");\nif(v===null){return 0;}\nif(v<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,v));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Value"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 42.0,
+          "Text": "0%",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 62.0,
+          "Left": 1440.0,
+          "Top": 2019.0,
+          "Visible": true,
+          "Width": 146.0,
+          "Name": "FuelText",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"Fuel\", \"GameRawData.Telemetry.Fuel\", \"GameRawData.Fuel\", \"DataCorePlugin.GameRawData.Fuel\");\nif(v===null){return '-';}\nif(v<=1.5){v=v*100;}\nreturn Math.max(0,Math.min(100,v)).toFixed(0)+'%';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Microsoft YaHei UI",
+          "FontWeight": "Bold",
+          "FontSize": 31.0,
+          "Text": "等待UDP",
+          "TextColor": "#FF53E16F",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 51.0,
+          "Left": 1814.0,
+          "Top": 2028.0,
+          "Visible": true,
+          "Width": 295.0,
+          "Name": "SyncStatus",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"IsRaceOn\", \"GameRawData.Telemetry.IsRaceOn\", \"GameRawData.IsRaceOn\", \"DataCorePlugin.GameRawData.IsRaceOn\");\nif(v===1){return '数据同步';}\nif($prop('SpeedLocal')!==null||$prop('Rpms')!==null){return 'SIMHUB';}\nreturn '等待UDP';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 37.0,
+          "Text": "-",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 56.0,
+          "Left": 2992.0,
+          "Top": 2019.0,
+          "Visible": true,
+          "Width": 124.0,
+          "Name": "Class",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"CarClass\", \"GameRawData.Telemetry.CarClass\", \"GameRawData.CarClass\", \"DataCorePlugin.GameRawData.CarClass\");\nif(v===null){return '-';}\nvar map={0:'D',1:'C',2:'B',3:'A',4:'S1',5:'S2',6:'X',7:'X'};return map[Math.round(v)]||('C'+v.toFixed(0));"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 37.0,
+          "Text": "-",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 56.0,
+          "Left": 3161.0,
+          "Top": 2019.0,
+          "Visible": true,
+          "Width": 141.0,
+          "Name": "PI",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"CarPerformanceIndex\", \"GameRawData.Telemetry.CarPerformanceIndex\", \"GameRawData.CarPerformanceIndex\", \"DataCorePlugin.GameRawData.CarPerformanceIndex\");\nif(v===null){return '-';}\nv=v*1.0;\nreturn v.toFixed(0);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Consolas",
+          "FontWeight": "Bold",
+          "FontSize": 37.0,
+          "Text": "-",
+          "TextColor": "#FFE4E2E4",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 56.0,
+          "Left": 3352.0,
+          "Top": 2019.0,
+          "Visible": true,
+          "Width": 163.0,
+          "Name": "Drive",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function pickNum(){for(var i=0;i<arguments.length;i++){var v=$prop(arguments[i]);if(v!==null&&v!==undefined&&v!==''&&!isNaN(v)){return Number(v);}}return null;}\nvar v=pickNum(\"DrivetrainType\", \"GameRawData.Telemetry.DrivetrainType\", \"GameRawData.DrivetrainType\", \"DataCorePlugin.GameRawData.DrivetrainType\");\nif(v===null){return '-';}\nvar map={0:'FWD',1:'RWD',2:'AWD'};return map[Math.round(v)]||'-';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        }
+      ],
+      "MinimumRefreshIntervalMS": 0.0
+    }
+  ],
+  "SnapToGrid": false,
+  "HideLabels": true,
+  "ShowForeground": true,
+  "ForegroundOpacity": 100.0,
+  "ShowBackground": true,
+  "BackgroundOpacity": 100.0,
+  "ShowBoundingRectangles": false,
+  "GridSize": 10,
+  "Images": [
+    {
+      "Name": "fh6_horizon_16x9_bg",
+      "Extension": ".png",
+      "Modified": false,
+      "Optimized": true,
+      "Width": 3840,
+      "Height": 2160,
+      "Length": 288417,
+      "MD5": "8bb20c63bcbf8373d27c07ceeece336d"
+    },
+    {
+      "Name": "fh6_tire_cold",
+      "Extension": ".png",
+      "Modified": false,
+      "Optimized": true,
+      "Width": 96,
+      "Height": 202,
+      "Length": 818,
+      "MD5": "9fe3e00129c0f90042d36d6353d94db5"
+    },
+    {
+      "Name": "fh6_tire_work",
+      "Extension": ".png",
+      "Modified": false,
+      "Optimized": true,
+      "Width": 96,
+      "Height": 202,
+      "Length": 822,
+      "MD5": "f4318ee90ebaf94ec01e6e973650ea65"
+    },
+    {
+      "Name": "fh6_tire_hot",
+      "Extension": ".png",
+      "Modified": false,
+      "Optimized": true,
+      "Width": 96,
+      "Height": 202,
+      "Length": 808,
+      "MD5": "75772b94ab5df16dd716c5151d9dbc48"
+    },
+    {
+      "Name": "fh6_g_force_dot",
+      "Extension": ".png",
+      "Modified": false,
+      "Optimized": true,
+      "Width": 28,
+      "Height": 28,
+      "Length": 276,
+      "MD5": "511bcec60429e94b57d35f554183f4dd"
+    }
+  ],
+  "Metadata": {
+    "SimHubVersion": "9.2.6",
+    "Category": "Dashboard",
+    "Title": "simhub dashboard for forza horizon",
+    "Description": "16:9 high-resolution SimHub dashboard for Forza Horizon Data Out telemetry.",
+    "Author": "Codex",
+    "ScreenCount": 1.0,
+    "InGameScreensIndexs": [
+      0
+    ],
+    "IdleScreensIndexs": [
+      0
+    ],
+    "MainPreviewIndex": 0,
+    "IsOverlay": false,
+    "Width": 3840.0,
+    "Height": 2160.0,
+    "OverlaySizeWarning": false,
+    "MetadataVersion": 2.0,
+    "EnableOnDashboardMessaging": true,
+    "PitScreensIndexs": []
+  },
+  "ShowOnScreenControls": false,
+  "IsOverlay": false,
+  "EnableClickThroughOverlay": true,
+  "EnableOnDashboardMessaging": true
+}

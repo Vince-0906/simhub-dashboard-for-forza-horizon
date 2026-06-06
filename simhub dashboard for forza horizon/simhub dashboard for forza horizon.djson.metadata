@@ -1,0 +1,22 @@
+{
+  "SimHubVersion": "9.2.6",
+  "Category": "Dashboard",
+  "Title": "simhub dashboard for forza horizon",
+  "Description": "16:9 high-resolution SimHub dashboard for Forza Horizon Data Out telemetry.",
+  "Author": "Codex",
+  "ScreenCount": 1.0,
+  "InGameScreensIndexs": [
+    0
+  ],
+  "IdleScreensIndexs": [
+    0
+  ],
+  "MainPreviewIndex": 0,
+  "IsOverlay": false,
+  "Width": 3840.0,
+  "Height": 2160.0,
+  "OverlaySizeWarning": false,
+  "MetadataVersion": 2.0,
+  "EnableOnDashboardMessaging": true,
+  "PitScreensIndexs": []
+}
